@@ -20,27 +20,27 @@ An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **
 
 ## Key-Press Controls (Same in Both Day & Night)
 
-| Key | Action | Owner |
-| :---: | :--- | :--- |
-| **`1`** | Switch to **Day Mode** (stops current sound) | Shared |
-| **`2`** | Switch to **Night Mode** (stops current sound) | Shared |
-| **`8`** | Play & loop **waterfall sound** (`waterfall.wav`) | Shared |
-| **`0`** | **Stop** sound | Shared |
-| **`f`** | Turn **lights off** (lanterns, tent shadow, house windows) | Pranjoy & Rayeen |
-| **`n`** / **`o`** | Turn **lights on** | Pranjoy & Rayeen |
-| **`s`** | Stop **sun** | Sarita |
-| **`r`** | Move **sun** | Sarita |
-| **`k`** | Stop **kites** | Sarita |
-| **`l`** | Move **kites** | Sarita |
-| **`c`** | Stop / Start **clouds** (toggle) | Sarita |
-| **`a`** | Move **rocket** forward | Sarita |
-| **`d`** | Move **rocket** backward | Sarita |
-| **`t`** | Start **wind turbine** | Pranjoy |
-| **`p`** | Stop **wind turbine** | Pranjoy |
-| **`b`** | Stop **ship** | Pranjoy |
-| **`m`** | Move **ship** | Pranjoy |
-| **`w`** | Stop / Start **waterfall** & bubbles (toggle) | Pranjoy |
-| **`ESC`** | **Exit** program | Shared |
+| Key | Action |
+| :---: | :--- |
+| **`1`** | Switch to **Day Mode** (stops current sound) |
+| **`2`** | Switch to **Night Mode** (stops current sound) |
+| **`8`** | Play & loop **waterfall sound** (`waterfall.wav`) |
+| **`0`** | **Stop** sound |
+| **`f`** | Turn **lights off** (lanterns, tent shadow, house windows) |
+| **`n`** / **`o`** | Turn **lights on** |
+| **`s`** | Stop **sun** |
+| **`r`** | Move **sun** |
+| **`k`** | Stop **kites** |
+| **`l`** | Move **kites** |
+| **`c`** | Stop / Start **clouds** (toggle) |
+| **`a`** | Move **rocket** forward |
+| **`d`** | Move **rocket** backward |
+| **`t`** | Start **wind turbine** |
+| **`p`** | Stop **wind turbine** |
+| **`b`** | Stop **ship** |
+| **`m`** | Move **ship** |
+| **`w`** | Stop / Start **waterfall** & bubbles (toggle) |
+| **`ESC`** | **Exit** program |
 
 ## Project Structure
 
