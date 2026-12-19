@@ -2,36 +2,34 @@
 
 An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **Day mode** and a **Night mode** that share the same landscape (mountains, waterfall, river, houses, tent) while the sky and lighting change.
 
+## Preview
+
+| Day Mode | Night Mode |
+|:---:|:---:|
+| ![Day mode](screenshots/day-mode.png) | ![Night mode](screenshots/night-mode.png) |
+
 ## Features
 
 - Day and night scenes, switchable at runtime
-- Day sky: moving sun, clouds, kites
-- Night sky: blinking moon, twinkling stars, dark cloud, passing rocket
+- Day sky: moving sun, clouds, kites, birds and a rainbow
+- Night sky: blinking moon with a face, twinkling stars, shooting star, dark cloud, passing rocket
 - Shared landscape: layered mountains, animated waterfall with bubbles, river with ships, swaying tree leaves, wind turbine, windwheel
 - Night extras: glowing house windows, lantern light cones, butterfly, tent light
 - Tent with floating "Zzz" sleeping animation
 - Sound effects (waterfall, background music)
 
-## Controls
+## Project Structure
 
-Click the window first so it has keyboard focus.
-
-| Key | Day mode | Night mode |
-|---|---|---|
-| `1` | Switch to Day | Switch to Day |
-| `2` | Switch to Night | Switch to Night |
-| `s` / `r` | Stop / resume sun | - |
-| `b` / `n` | Stop / start ship | - |
-| `k` / `l` | Stop / start kite | - |
-| `f` / `n` | - | Lights off / on |
-| `a` / `d` | - | Rocket forward / backward |
-| `t` / `p` | Start / stop turbine | Start / stop turbine |
-| `8` | Waterfall sound | Waterfall sound |
-| `9` | Background music | Background music |
-| `0` | Stop sound | Stop sound |
-| `Esc` | Exit | Exit |
-
-Switching scene with `1` or `2` also stops any playing sound.
+```
+Computer Graphics Project/
+├── CG-project-mac.cpp   # Full source code
+├── waterfall.wav        # Waterfall sound effect
+├── screenshots/
+│   ├── day-mode.png
+│   └── night-mode.png
+├── .gitignore
+└── README.md
+```
 
 ## Project Architecture
 
@@ -86,12 +84,12 @@ Approximate line ranges in `CG-project-mac.cpp`:
 |---|---|---|
 | Platform and sound setup | 1-35 | `#ifdef __APPLE__` includes and the macOS `PlaySound()` replacement |
 | Global variables | ~42-93 | Animation state for sun, clouds, kites, moon, rocket, waterfall, leaves, ships, lights, butterfly, Zzz |
-| Basic and object helpers | ~94-969 | `drawCircle`, `drawCloud`, `drawRainbow`, `drawKite`, `drawWindTurbine`, `drawHouse`, `drawGrass`, `drawFlower`, `drawStarLarge/Small`, `drawFence`, `drawBackTree`, `drawLantern`, `drawRock`, `drawShip`, `drawLeaf` |
+| Basic and object helpers | ~94-969 | `drawCircle`, `drawCloud`, `drawRainbow`, `drawBird`, `drawKite`, `drawWindTurbine`, `drawHouse`, `drawGrass`, `drawFlower`, `drawStarLarge/Small`, `drawFence`, `drawBackTree`, `drawLantern`, `drawRock`, `drawShip`, `drawLeaf` |
 | Tent | ~970-1052 | `drawTent`, `drawTentLightShadow`, `drawSleepZ` |
 | Tree, butterfly, windwheel, hills | ~1053-1597 | `drawTreeTrunkAndBranches`, `drawTreeLeaves`, `drawButterfly`, `drawWindwheel`, `drawWaterfallHills` |
 | Skies | ~1598-1820 | `drawDaySky`, `drawNightSky` |
 | Landscape | ~1821-2543 | `drawLandscape(isNight)`, which composes the full scene |
-| Core callbacks | ~2544-end | `display`, `reshape`, `dayKeyboard`, `nightKeyboard`, `keyboard`, `update`, `main` |
+| Core callbacks | ~2544-2856 | `display`, `reshape`, `dayKeyboard`, `nightKeyboard`, `keyboard`, `update`, `main` |
 
 ### Draw order (back to front)
 
@@ -117,7 +115,7 @@ There is no depth buffer. Layering is controlled only by the order of the draw c
 
 - **Windows:** uses the Windows `PlaySound()` from `winmm`.
 - **macOS:** `PlaySound()` is replaced by a small function that loops `afplay` in the background, so the rest of the code stays unchanged on both platforms.
-- Sound files `waterfall.wav` and `background_music.wav` are loaded by relative path, so they must be in the folder you run the program from.
+- Sound files are loaded by relative path, so they must be in the folder you run the program from.
 
 ## Build and Run
 
@@ -143,7 +141,7 @@ C++ · OpenGL (fixed-function, immediate mode) · GLUT
 ## Notes
 
 - Apple has deprecated OpenGL and GLUT, but the legacy functions used here still work on current macOS.
-- `background_music.wav` is not included in this repository yet. Key `9` plays it only when the file is present.
+- `background_music.wav` is not included in this repository yet. The background music option only plays when that file is present.
 
 ## Credits
 
