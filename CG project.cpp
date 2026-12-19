@@ -59,10 +59,11 @@ void setColor(bool isNight, int rN, int gN, int bN, int rD, int gD, int bD) {
 
 // ============================================================================
 // MEMBER 2 (Mahin): MOUNTAIN & BACK HILLS ZONE
-// Parts: Central Snow Mountain, Midground Green/Blue Hills,
-//        Waterfall Mountain & Shading, Side Hills, 4 Background Pine Trees
+// Parts: Central Mountain, Midground Green/Blue Hills,
+//        Waterfall Mountain, Side Hills, 4 Background Pine Trees
 // ============================================================================
 
+// Object ID: OBJ-13 | Member 2 (Mahin) - Background Pine Tree
 void drawBackTree(GLfloat tx, GLfloat ty, bool isNight) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -101,6 +102,7 @@ void drawBackTrees(bool isNight) {
   drawBackTree(1.5f, -0.38f, isNight);
 }
 
+// Object ID: OBJ-14 | Member 2 (Mahin) - Mountains & Back Hills
 void drawMountainsAndBackHills(bool isNight) {
   // 1. Main central mountain & snow/shading details
   glBegin(GL_POLYGON);
@@ -287,8 +289,8 @@ void drawMountainsAndBackHills(bool isNight) {
 
 // ============================================================================
 // MEMBER 1 (Sarita): SKY ZONE (DAY SKY & NIGHT SKY)
-// Parts: Rainbow, Sun, Day Clouds, Birds, Kites, Blinking Moon,
-//        Stars, Shooting Stars, Dark Cloud, Passing Rocket
+// Parts: Rainbow, Sun, Day Clouds, Birds, Kites, Glowing Moon,
+//        5-Pointed Stars, Dark Cloud, Passing Rocket
 // ============================================================================
 
 // Sarita variables
@@ -304,6 +306,7 @@ GLfloat rocketX = 0.0f;
 int rocketAngle = 0;
 bool rocketForward = true, rocketBackward = false;
 
+// Object ID: OBJ-01 | Member 1 (Sarita) - Day Cloud
 void drawCloud(float x, float y, float scale) {
   glPushMatrix();
   glTranslatef(x, y, 0.0f);
@@ -325,6 +328,7 @@ void drawCloud(float x, float y, float scale) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-02 | Member 1 (Sarita) - Rainbow
 void drawRainbow(float x, float y, float scale) {
   glLineWidth(6.0);
 
@@ -385,6 +389,7 @@ void drawRainbow(float x, float y, float scale) {
   glLineWidth(1.0);
 }
 
+// Object ID: OBJ-03 | Member 1 (Sarita) - Flying Bird
 void drawBird(float x, float y) {
   glColor3ub(30, 30, 30);
   glBegin(GL_LINE_STRIP);
@@ -394,6 +399,7 @@ void drawBird(float x, float y) {
   glEnd();
 }
 
+// Object ID: OBJ-04 | Member 1 (Sarita) - Flying Kite
 void drawKite(float x, float y, float scale, float angle) {
   glPushMatrix();
   glTranslatef(x, y, 0);
@@ -448,6 +454,7 @@ void drawKite(float x, float y, float scale, float angle) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-06 | Member 1 (Sarita) - Large 5-Pointed Star
 void drawStarLarge(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -483,6 +490,7 @@ void drawStarLarge(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-07 | Member 1 (Sarita) - Small 5-Pointed Star
 void drawStarSmall(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -522,6 +530,15 @@ void drawStarSmall(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-05 | Member 1 (Sarita) - Moving Sun
+void drawSun() {
+  glPushMatrix();
+  glTranslatef(sunX, 0.0f, 0.0f);
+  drawCircle(6.24f, 6.64f, 0.5f, 255, 223, 34);
+  glPopMatrix();
+}
+
+// Object ID: OBJ-11 | Member 1 (Sarita) - Day Sky Background & Composition
 void drawDaySky() {
   // Bright blue sky background
   glBegin(GL_QUADS);
@@ -547,10 +564,7 @@ void drawDaySky() {
   glPopMatrix();
 
   // Moving sun
-  glPushMatrix();
-  glTranslatef(sunX, 0.0f, 0.0f);
-  drawCircle(6.24f, 6.64f, 0.5f, 255, 223, 34);
-  glPopMatrix();
+  drawSun();
 
   // Birds
   drawBird(5.0f, 7.0f);
@@ -568,50 +582,14 @@ void drawDaySky() {
   glPopMatrix();
 }
 
-void drawNightSky() {
-  // Dark night sky background
-  glBegin(GL_QUADS);
-  glColor3f(0.0f, 0.0329f, 0.1608f);
-  glVertex2f(0.0f, 0.0f);
-  glVertex2f(14.0f, 0.0f);
-  glVertex2f(14.0f, 7.87f);
-  glVertex2f(0.0f, 7.87f);
-  glEnd();
-
-  // Twinkling stars
-  drawStarLarge(0.0f, 0.0f, 1.0f);
-  drawStarLarge(0.3f, 1.0f, 0.7f);
-  drawStarLarge(-0.5f, 4.0f, 0.7f);
-  drawStarLarge(-0.8f, 3.0f, 0.7f);
-  drawStarLarge(4.0f, 4.0f, 0.5f);
-  drawStarLarge(3.5f, 4.0f, 0.2f);
-  drawStarLarge(4.0f, 4.5f, 0.3f);
-  drawStarLarge(3.4f, 5.0f, 0.4f);
-  drawStarLarge(5.0f, 4.0f, 0.5f);
-  drawStarLarge(6.0f, 4.8f, 0.5f);
-  drawStarLarge(8.0f, 3.6f, 0.5f);
-  drawStarLarge(7.2f, 4.6f, 0.5f);
-  drawStarLarge(8.5f, 5.0f, 0.5f);
-
-  drawStarSmall(0.0f, 0.0f, 1.0f);
-  drawStarSmall(1.0f, 3.0f, 1.0f);
-  drawStarSmall(3.5f, 1.6f, 1.0f);
-  drawStarSmall(0.0f, 0.0f, 1.5f);
-  drawStarSmall(2.1f, 1.3f, 0.6f);
-  drawStarSmall(2.2f, 3.2f, 0.8f);
-  drawStarSmall(6.0f, 3.8f, 0.6f);
-  drawStarSmall(1.1f, 4.5f, 0.1f);
-  drawStarSmall(7.0f, 1.7f, 0.8f);
-  drawStarSmall(7.6f, 1.9f, 0.9f);
-  drawStarSmall(-1.1f, 2.0f, 0.7f);
-  drawStarSmall(1.1f, 3.0f, 0.5f);
-  drawStarSmall(-1.0f, 3.2f, 0.7f);
-
-  // Glowing moon
+// Object ID: OBJ-08 | Member 1 (Sarita) - Glowing Moon
+void drawMoon() {
   drawTransparentCircle(2.6f, 6.8f, 1.1f, 20, 255, 255, 255);
   drawTransparentCircle(2.6f, 6.8f, 0.8f, 255, 233, 240, 247);
+}
 
-  // Dark night cloud
+// Object ID: OBJ-09 | Member 1 (Sarita) - Dark Night Cloud
+void drawNightCloud() {
   glPushMatrix();
   glTranslatef(nightCloudX - 1.0f, 0.3f, 0);
   glColor3ub(128, 151, 168);
@@ -634,8 +612,10 @@ void drawNightSky() {
   glVertex2f(1.2f, 7.0f);
   glEnd();
   glPopMatrix();
+}
 
-  // Passing rocket
+// Object ID: OBJ-10 | Member 1 (Sarita) - Passing Rocket
+void drawRocket() {
   glPushMatrix();
   glTranslatef(rocketX, 0, 0);
   glTranslatef(5.41f, 6.35f, 0);
@@ -695,10 +675,56 @@ void drawNightSky() {
   glPopMatrix();
 }
 
+// Object ID: OBJ-12 | Member 1 (Sarita) - Night Sky Background & Composition
+void drawNightSky() {
+  // Dark night sky background
+  glBegin(GL_QUADS);
+  glColor3f(0.0f, 0.0329f, 0.1608f);
+  glVertex2f(0.0f, 0.0f);
+  glVertex2f(14.0f, 0.0f);
+  glVertex2f(14.0f, 7.87f);
+  glVertex2f(0.0f, 7.87f);
+  glEnd();
+
+  // Twinkling stars
+  drawStarLarge(0.0f, 0.0f, 1.0f);
+  drawStarLarge(0.3f, 1.0f, 0.7f);
+  drawStarLarge(-0.5f, 4.0f, 0.7f);
+  drawStarLarge(-0.8f, 3.0f, 0.7f);
+  drawStarLarge(4.0f, 4.0f, 0.5f);
+  drawStarLarge(3.5f, 4.0f, 0.2f);
+  drawStarLarge(4.0f, 4.5f, 0.3f);
+  drawStarLarge(3.4f, 5.0f, 0.4f);
+  drawStarLarge(5.0f, 4.0f, 0.5f);
+  drawStarLarge(6.0f, 4.8f, 0.5f);
+  drawStarLarge(8.0f, 3.6f, 0.5f);
+  drawStarLarge(7.2f, 4.6f, 0.5f);
+  drawStarLarge(8.5f, 5.0f, 0.5f);
+
+  drawStarSmall(0.0f, 0.0f, 1.0f);
+  drawStarSmall(1.0f, 3.0f, 1.0f);
+  drawStarSmall(3.5f, 1.6f, 1.0f);
+  drawStarSmall(0.0f, 0.0f, 1.5f);
+  drawStarSmall(2.1f, 1.3f, 0.6f);
+  drawStarSmall(2.2f, 3.2f, 0.8f);
+  drawStarSmall(6.0f, 3.8f, 0.6f);
+  drawStarSmall(1.1f, 4.5f, 0.1f);
+  drawStarSmall(7.0f, 1.7f, 0.8f);
+  drawStarSmall(7.6f, 1.9f, 0.9f);
+  drawStarSmall(-1.1f, 2.0f, 0.7f);
+  drawStarSmall(1.1f, 3.0f, 0.5f);
+  drawStarSmall(-1.0f, 3.2f, 0.7f);
+
+  // Glowing moon, dark cloud & passing rocket
+  drawMoon();
+  drawNightCloud();
+  drawRocket();
+}
+
 // ============================================================================
 // MEMBER 3 (Pranjoy): BOTTOM-LEFT - VILLAGE, WATER & BOATS
 // Parts: Waterfall & Bubbles, Left Shore, 2 Houses, Wind Turbine,
-//        River, 2 Ships with Reflections
+//        River, 2 Ships
 // ============================================================================
 
 // Pranjoy variables
@@ -712,6 +738,7 @@ bool turbineRotating = true;
 GLfloat shipX = 0.0f, shipY = 0.0f, shipScale = 1.5f;
 int shipFlag = 1;
 
+// Object ID: OBJ-15 | Member 3 (Pranjoy) - Wind Turbine
 void drawWindTurbine(float x, float y) {
   glPushMatrix();
   glTranslatef(x, y, 0.0f);
@@ -752,6 +779,7 @@ void drawWindTurbine(float x, float y) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-16 | Member 3 (Pranjoy) - Village House
 void drawHouse(GLfloat tx, GLfloat ty, bool isNight) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -841,6 +869,7 @@ void drawHouse(GLfloat tx, GLfloat ty, bool isNight) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-17 | Member 3 (Pranjoy) - Sailing Ship
 void drawShip(GLfloat tx, GLfloat ty, bool isNight) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -897,6 +926,7 @@ void drawShip(GLfloat tx, GLfloat ty, bool isNight) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-18 | Member 3 (Pranjoy) - Waterfall Stream & Bubbles
 void drawWaterfallAndBubbles() {
   glBegin(GL_POLYGON);
   glColor3ub(73, 146, 197);
@@ -947,8 +977,8 @@ void drawWaterfallAndBubbles() {
   glPopMatrix();
 }
 
-void drawVillageAndShore(bool isNight) {
-  // House land (left shore)
+// Object ID: OBJ-19 | Member 3 (Pranjoy) - Left Shore Land
+void drawLeftShore(bool isNight) {
   glBegin(GL_POLYGON);
   setColor(isNight, 9, 27, 24, 88, 129, 37);
   glVertex2f(3.0f, 1.9f);
@@ -972,6 +1002,11 @@ void drawVillageAndShore(bool isNight) {
   glVertex2f(2.7f, 2.1f);
   glVertex2f(1.0f, 1.9f);
   glEnd();
+}
+
+void drawVillageAndShore(bool isNight) {
+  // House land (left shore)
+  drawLeftShore(isNight);
 
   // TWO HOUSES in BOTH Day & Night (exact same coordinates!)
   drawHouse(0.0f, 0.0f, isNight);
@@ -981,6 +1016,7 @@ void drawVillageAndShore(bool isNight) {
   drawWindTurbine(0.30f, 2.55f);
 }
 
+// Object ID: OBJ-20 | Member 3 (Pranjoy) - River
 void drawRiver(bool isNight) {
   glBegin(GL_POLYGON);
   setColor(isNight, 44, 109, 162, 46, 119, 169);
@@ -1043,6 +1079,7 @@ void drawShips(bool isNight) {
 bool sleepingFlag = true;
 GLfloat sleepX = 0.0f, sleepY = 0.0f, sleepScale = 1.0f;
 
+// Object ID: OBJ-21 | Member 4 (Rayeen) - Wooden Fence
 void drawFence(GLfloat tx, GLfloat ty) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -1100,6 +1137,7 @@ void drawFence(GLfloat tx, GLfloat ty) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-22 | Member 4 (Rayeen) - Post Lantern
 void drawLantern(GLfloat tx, GLfloat ty, bool isNight) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -1232,6 +1270,7 @@ void drawLantern(GLfloat tx, GLfloat ty, bool isNight) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-23 | Member 4 (Rayeen) - Tent Entrance Light
 void drawTentLightShadow() {
   glPushMatrix();
   if (lightOn) {
@@ -1247,6 +1286,7 @@ void drawTentLightShadow() {
   glPopMatrix();
 }
 
+// Object ID: OBJ-24 | Member 4 (Rayeen) - Campsite Tent
 void drawTent(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -1294,6 +1334,7 @@ void drawTent(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-25 | Member 4 (Rayeen) - Floating Sleep Zzz
 void drawSleepZ(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPushMatrix();
   glTranslatef(tx, ty, 0);
@@ -1312,10 +1353,11 @@ void drawSleepZ(GLfloat tx, GLfloat ty, GLfloat scale) {
   glPopMatrix();
 }
 
+// Object ID: OBJ-26 | Member 4 (Rayeen) - Tree Trunk & Lower Branches
 void drawTreeTrunkAndBranches() {
   glColor3ub(108, 60, 14);
 
-  // Main trunk
+  // Main trunk (stops cleanly inside the canopy)
   glBegin(GL_POLYGON);
   glVertex2f(12.5f, 3.1f);
   glVertex2f(12.4f, 2.5f);
@@ -1328,15 +1370,6 @@ void drawTreeTrunkAndBranches() {
   glVertex2f(12.8f, 4.3f);
   glVertex2f(12.7f, 4.8f);
   glVertex2f(12.6f, 5.1f);
-  glVertex2f(12.6f, 5.5f);
-  glVertex2f(12.5f, 5.7f);
-  glVertex2f(12.5f, 5.9f);
-  glVertex2f(12.5f, 6.1f);
-  glVertex2f(12.5f, 6.7f);
-  glVertex2f(12.4f, 6.3f);
-  glVertex2f(12.1f, 6.6f);
-  glVertex2f(12.4f, 6.1f);
-  glVertex2f(12.3f, 5.4f);
   glVertex2f(12.4f, 5.1f);
   glVertex2f(12.4f, 4.8f);
   glVertex2f(12.4f, 4.3f);
@@ -1361,40 +1394,6 @@ void drawTreeTrunkAndBranches() {
   glVertex2f(12.8f, 4.3f);
   glEnd();
 
-  // Right mid branch
-  glBegin(GL_POLYGON);
-  glVertex2f(12.7f, 4.8f);
-  glVertex2f(12.8f, 5.0f);
-  glVertex2f(12.8f, 5.2f);
-  glVertex2f(13.3f, 5.6f);
-  glVertex2f(13.4f, 5.7f);
-  glVertex2f(13.1f, 5.5f);
-  glVertex2f(12.9f, 5.4f);
-  glVertex2f(13.1f, 5.8f);
-  glVertex2f(12.9f, 5.5f);
-  glVertex2f(12.8f, 5.3f);
-  glVertex2f(12.6f, 5.1f);
-  glEnd();
-
-  // Right top branch
-  glBegin(GL_POLYGON);
-  glVertex2f(12.5f, 5.7f);
-  glVertex2f(12.7f, 6.1f);
-  glVertex2f(12.9f, 6.5f);
-  glVertex2f(12.7f, 6.2f);
-  glVertex2f(12.5f, 5.9f);
-  glEnd();
-
-  // Left mid branch
-  glBegin(GL_POLYGON);
-  glVertex2f(12.3f, 5.4f);
-  glVertex2f(12.1f, 5.6f);
-  glVertex2f(11.8f, 5.9f);
-  glVertex2f(11.5f, 6.1f);
-  glVertex2f(11.9f, 5.7f);
-  glVertex2f(12.4f, 5.1f);
-  glEnd();
-
   // Left bottom branch
   glBegin(GL_POLYGON);
   glVertex2f(12.4f, 4.7f);
@@ -1414,6 +1413,7 @@ void drawTreeTrunkAndBranches() {
   glEnd();
 }
 
+// Object ID: OBJ-27 | Member 4 (Rayeen) - Tree Canopy Leaves
 void drawTreeLeaves() {
   drawCircle(11.2f, 5.6f, 0.9f, 0, 66, 53);
   drawCircle(11.3f, 5.6f, 0.9f, 0, 117, 94);
@@ -1444,6 +1444,7 @@ void drawTreeLeaves() {
   drawCircle(11.2f, 6.8f, 0.8f, 0, 66, 53);
 }
 
+// Object ID: OBJ-28 | Member 4 (Rayeen) - Right Foreground Hill & Cliff
 void drawRightHillAndTree(bool isNight) {
   // Right-hill foreground ground (Rain_display grass color)
   glBegin(GL_POLYGON);
@@ -1540,10 +1541,9 @@ void drawRightHillAndTree(bool isNight) {
 }
 
 void drawCampsiteProps(bool isNight) {
-  // Fences
+  // Fences (visible sections around the tent)
   drawFence(0.0f, 0.1f);
   drawFence(-0.95f, -0.1f);
-  drawFence(0.95f, 0.17f);
   drawFence(1.9f, 0.15f);
 
   // Tent + night light + floating Zzz (Night Mode only)
@@ -1568,8 +1568,7 @@ void drawCampsiteProps(bool isNight) {
 // MIXED / SHARED CODE (COMBINES MULTIPLE MEMBERS)
 // ============================================================================
 
-// Mixed (Pranjoy & Rayeen): controls Rayeen lantern light cones +
-// Pranjoy house window glow colors
+// Animation Function ID: ANIM-01 | Mixed (Pranjoy & Rayeen) - Master Light Control
 void drawLanternLights(bool isNight) {
   if (lightOn) {
     windowR = 250.0f;
@@ -1582,7 +1581,7 @@ void drawLanternLights(bool isNight) {
   }
 }
 
-// Mixed (Mahin, Pranjoy & Rayeen): draws landscape layers in exact depth order
+// Animation Function ID: ANIM-02 | Mixed (All) - Landscape Scene Composition
 void drawLandscape(bool isNight) {
   // MEMBER 2 (Mahin): Background mountains & hills
   drawMountainsAndBackHills(isNight);
@@ -1613,6 +1612,7 @@ void drawLandscape(bool isNight) {
   drawBackTrees(isNight);
 }
 
+// Animation Function ID: ANIM-03 | Mixed (All) - Display & Day/Night Switch
 void display() {
   glClear(GL_COLOR_BUFFER_BIT);
   glMatrixMode(GL_MODELVIEW);
@@ -1629,6 +1629,7 @@ void display() {
   glutSwapBuffers();
 }
 
+// Animation Function ID: ANIM-04 | Shared - Window Reshape & 2D Projection
 void reshape(int w, int h) {
   glViewport(0, 0, w, h);
   glMatrixMode(GL_PROJECTION);
@@ -1637,6 +1638,7 @@ void reshape(int w, int h) {
   glMatrixMode(GL_MODELVIEW);
 }
 
+// Animation Function ID: ANIM-05 | Shared - Keyboard Interaction Handler
 void keyboard(unsigned char key, int x, int y) {
   switch (key) {
   case 27: // ESC to exit
@@ -1715,6 +1717,7 @@ void keyboard(unsigned char key, int x, int y) {
   glutPostRedisplay();
 }
 
+// Animation Function ID: ANIM-06 | Shared - Timer Animation Loop (~60 FPS)
 void update(int value) {
   // Pranjoy animations (shared across Day & Night)
   if (waterfallFlag == 1) {
