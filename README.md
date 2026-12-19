@@ -1,6 +1,6 @@
 # CSC4118 - Computer Graphics Project
 
-An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **Day mode** and a **Night mode** that share the same landscape (mountains, waterfall, river, houses, tent) while the sky and lighting change.
+An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **Day mode** and a **Night mode** that share the same landscape (mountains, waterfall, river, houses, tent, big tree) while the sky and lighting change.
 
 ## Preview
 
@@ -10,19 +10,44 @@ An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **
 
 ## Features
 
-- Day and night scenes, switchable at runtime
-- Day sky: moving sun, clouds, kites, birds and a rainbow
-- Night sky: blinking moon with a face, twinkling stars, shooting star, dark cloud, passing rocket
-- Shared landscape: layered mountains, animated waterfall with bubbles, river with ships, swaying tree leaves, wind turbine, windwheel
-- Night extras: glowing house windows, lantern light cones, butterfly, tent light
-- Tent with floating "Zzz" sleeping animation
-- Sound effects (waterfall, background music)
+- Day and night scenes, switchable at runtime (`1` / `2`)
+- **Day sky:** moving sun, drifting clouds, flying kites, birds, and a rainbow
+- **Night sky:** glowing full moon, 5-pointed twinkling stars, dark cloud, and a passing rocket
+- **Shared landscape:** layered mountains & midground hills, animated waterfall with bubbles, river with sailing ships, wind turbine on the shore, wooden fences, and a big tree with a layered teal canopy
+- **Lighting (`f` / `n` / `o`):** glowing lantern glass panes in both Day and Night modes, plus glowing house windows and tent entrance light in Night mode
+- **Night extra:** floating `"Zzz"` sleeping animation above the tent (Night mode only)
+- **Sound effect:** looping waterfall audio (`waterfall.wav`) via `8` / `0`
+
+## Key-Press Controls (Same in Both Day & Night)
+
+| Key | Action | Owner |
+| :---: | :--- | :--- |
+| **`1`** | Switch to **Day Mode** (stops current sound) | Shared |
+| **`2`** | Switch to **Night Mode** (stops current sound) | Shared |
+| **`8`** | Play & loop **waterfall sound** (`waterfall.wav`) | Shared |
+| **`0`** | **Stop** sound | Shared |
+| **`f`** | Turn **lights off** (lanterns, tent shadow, house windows) | Pranjoy & Rayeen |
+| **`n`** / **`o`** | Turn **lights on** | Pranjoy & Rayeen |
+| **`s`** | Stop **sun** | Sarita |
+| **`r`** | Move **sun** | Sarita |
+| **`k`** | Stop **kites** | Sarita |
+| **`l`** | Move **kites** | Sarita |
+| **`c`** | Stop / Start **clouds** (toggle) | Sarita |
+| **`a`** | Move **rocket** forward | Sarita |
+| **`d`** | Move **rocket** backward | Sarita |
+| **`t`** | Start **wind turbine** | Pranjoy |
+| **`p`** | Stop **wind turbine** | Pranjoy |
+| **`b`** | Stop **ship** | Pranjoy |
+| **`m`** | Move **ship** | Pranjoy |
+| **`w`** | Stop / Start **waterfall** & bubbles (toggle) | Pranjoy |
+| **`ESC`** | **Exit** program | Shared |
 
 ## Project Structure
 
 ```
 Computer Graphics Project/
-├── CG-project-mac.cpp   # Full source code
+├── CG project.cpp       # Full Windows C++/OpenGL/GLUT source code
+├── CG-project-mac.cpp   # macOS-compatible source code
 ├── waterfall.wav        # Waterfall sound effect
 ├── screenshots/
 │   ├── day-mode.png
@@ -33,7 +58,7 @@ Computer Graphics Project/
 
 ## Project Architecture
 
-The whole program lives in one source file, `CG-project-mac.cpp`. It follows the standard GLUT pattern: global state variables, draw functions that read that state, and callbacks that tie everything together.
+`CG project.cpp` follows the standard GLUT pattern: shared helpers, member-organized draw functions, and core GLUT callbacks (`display`, `reshape`, `keyboard`, `update`, `main`).
 
 ### Runtime flow
 
@@ -55,41 +80,19 @@ flowchart TD
     J --> L["drawLandscape(false)"]
     K --> M["drawLandscape(true)"]
 
-    N["keyboard()"] --> O{"scene"}
-    O -- "1" --> P["dayKeyboard()"]
-    O -- "2" --> Q["nightKeyboard()"]
-    P --> R["Change flags, play or stop sound"]
-    Q --> R
+    N["keyboard()"] --> R["Toggle flags, switch scene, play or stop sound"]
     R -. "read by" .-> F
 ```
 
-### How the pieces connect
+### Member Breakdown (`CG project.cpp`)
 
-| Part | Role |
-|---|---|
-| **Global state** | Animation variables and flags (`sunX`, `rocketX`, `waterfallY`, `lightOn`, `sleepY`, ...) and the current `scene` (1 = Day, 2 = Night) |
-| **`update()`** | Timer callback, runs about every 16 ms (about 60 FPS). Changes the state variables, calls `glutPostRedisplay()`, then re-registers itself |
-| **`display()`** | Clears the screen, then draws the sky and landscape for the current `scene` |
-| **`keyboard()`** | Handles scene switching, then forwards the key to `dayKeyboard()` or `nightKeyboard()` depending on the scene |
-| **`reshape()`** | Sets the viewport and a fixed 2D world with `gluOrtho2D(0, 14, 0, 7.87)`, so the scene scales with the window |
-| **Draw functions** | Each `drawX()` draws one object with `glBegin/glEnd` polygons. Many take an `isNight` flag to change colors |
-
-The Day and Night scenes share the same landscape code. `drawLandscape(bool isNight)` draws all the same objects at the same coordinates and only switches colors and night-only elements.
-
-### Code organization
-
-Approximate line ranges in `CG-project-mac.cpp`:
-
-| Section | Lines | Contents |
-|---|---|---|
-| Platform and sound setup | 1-35 | `#ifdef __APPLE__` includes and the macOS `PlaySound()` replacement |
-| Global variables | ~42-93 | Animation state for sun, clouds, kites, moon, rocket, waterfall, leaves, ships, lights, butterfly, Zzz |
-| Basic and object helpers | ~94-969 | `drawCircle`, `drawCloud`, `drawRainbow`, `drawBird`, `drawKite`, `drawWindTurbine`, `drawHouse`, `drawGrass`, `drawFlower`, `drawStarLarge/Small`, `drawFence`, `drawBackTree`, `drawLantern`, `drawRock`, `drawShip`, `drawLeaf` |
-| Tent | ~970-1052 | `drawTent`, `drawTentLightShadow`, `drawSleepZ` |
-| Tree, butterfly, windwheel, hills | ~1053-1597 | `drawTreeTrunkAndBranches`, `drawTreeLeaves`, `drawButterfly`, `drawWindwheel`, `drawWaterfallHills` |
-| Skies | ~1598-1820 | `drawDaySky`, `drawNightSky` |
-| Landscape | ~1821-2543 | `drawLandscape(isNight)`, which composes the full scene |
-| Core callbacks | ~2544-2856 | `display`, `reshape`, `dayKeyboard`, `nightKeyboard`, `keyboard`, `update`, `main` |
+| Member | Zone | Exact Functions / Parts | Lines |
+| :--- | :--- | :--- | :---: |
+| **Member 1 (Sarita)** | Sky (Day & Night) | `drawDaySky`, `drawRainbow`, `drawCloud`, `drawBird`, `drawKite`, `drawNightSky`, `drawStarLarge`, `drawStarSmall` | **410** |
+| **Member 2 (Mahin)** | Mountains & Back Hills | `drawMountainsAndBackHills`, `drawBackTree` (×4) | **228** |
+| **Member 3 (Pranjoy)** | Bottom-Left: Village, Water & Boats | Left shore land, `drawHouse` (×2), `drawWindTurbine`, `drawRiver`, `drawWaterfallAndBubbles`, `drawShip` (×2) | **338** |
+| **Member 4 (Rayeen)** | Bottom-Right: Campsite & Big Tree | `drawRightHillAndTree`, `drawTreeTrunkAndBranches`, `drawTreeLeaves`, `drawTent`, `drawTentLightShadow`, `drawSleepZ`, `drawLantern` (×2), `drawFence` (×4), `drawCampsiteProps` | **531** |
+| **Shared / Mixed** | Core & Multi-Member | `scene`, `lightOn`, `drawCircle`, `drawTransparentCircle`, `setColor`, `drawLanternLights`, `drawLandscape`, `display`, `reshape`, `keyboard`, `update`, `main` | **327** |
 
 ### Draw order (back to front)
 
@@ -97,27 +100,28 @@ Approximate line ranges in `CG-project-mac.cpp`:
 
 ```mermaid
 flowchart LR
-    S["Sky (day or night)"] --> L1["1. Central mountain"]
-    L1 --> L2["2. Midground hills"]
-    L2 --> L3["3-4. Waterfall mountain, waterfall, bubbles"]
-    L3 --> L4["5. Right hill foreground"]
-    L4 --> L5["6-7. Grass, stones, main tree"]
-    L5 --> L6["8-10. Houses, wind turbine"]
-    L6 --> L7["11-12. Lantern light, river"]
-    L7 --> L8["13-14. Rocks, fences, tent, Zzz"]
-    L8 --> L9["15-16. Butterfly, windwheel, flowers"]
-    L9 --> L10["17-19. Lanterns, ships, pine trees"]
+    S["Sky (day or night)"] --> L1["1. Mountains & midground hills"]
+    L1 --> L2["2. Waterfall & bubbles"]
+    L2 --> L3["3. Right hill cliff & big tree"]
+    L3 --> L4["4. Left shore, houses & wind turbine"]
+    L4 --> L5["5. Lantern light & river"]
+    L5 --> L6["6. Fences, tent, Zzz & lanterns"]
+    L6 --> L7["7. Ships & background pine trees"]
 ```
 
 There is no depth buffer. Layering is controlled only by the order of the draw calls, so a new object has to be placed at the right point in `drawLandscape()`.
 
-### Sound
-
-- **Windows:** uses the Windows `PlaySound()` from `winmm`.
-- **macOS:** `PlaySound()` is replaced by a small function that loops `afplay` in the background, so the rest of the code stays unchanged on both platforms.
-- Sound files are loaded by relative path, so they must be in the folder you run the program from.
-
 ## Build and Run
+
+### Windows
+
+Build with a GLUT or freeglut setup (for example Code::Blocks or MinGW) and link `freeglut`, `opengl32`, `glu32` and `winmm`:
+
+```bash
+g++ "CG project.cpp" -o "CG project.exe" -lfreeglut -lopengl32 -lglu32 -lwinmm
+```
+
+Keep `waterfall.wav` in the same folder as the executable.
 
 ### macOS
 
@@ -128,20 +132,9 @@ g++ CG-project-mac.cpp -o cg -framework GLUT -framework OpenGL -Wno-deprecated
 
 Needs Xcode Command Line Tools (`xcode-select --install`). GLUT and OpenGL come with macOS.
 
-### Windows
-
-Build with a GLUT or freeglut setup (for example Code::Blocks) and link `opengl32`, `glu32`, `freeglut` and `winmm`.
-
-Keep the `.wav` files in the same folder as the executable.
-
 ## Tech Stack
 
 C++ · OpenGL (fixed-function, immediate mode) · GLUT
-
-## Notes
-
-- Apple has deprecated OpenGL and GLUT, but the legacy functions used here still work on current macOS.
-- `background_music.wav` is not included in this repository yet. The background music option only plays when that file is present.
 
 ## Credits
 
@@ -149,7 +142,7 @@ C++ · OpenGL (fixed-function, immediate mode) · GLUT
 
 ## Authors
 
-- MD. Tanzimur Rahman
-- MD. Rayeen Rahman Jumma
-- Iqbal Chowdhury Mahin
 - Sarita Islam Usmita
+- Iqbal Chowdhury Mahin
+- Pranjoy
+- MD. Rayeen Rahman Jumma
