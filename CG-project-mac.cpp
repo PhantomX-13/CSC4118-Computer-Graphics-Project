@@ -1,7 +1,40 @@
-#include <GL/glut.h>
 #include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string>
+#include <unistd.h>
+
+#ifdef __APPLE__
+#include <GLUT/glut.h>
+// Mac replacement for Windows PlaySound() using afplay
+#define SND_FILENAME 0
+#define SND_ASYNC 0
+#define SND_LOOP 0
+static void PlaySound(const char *file, void *, int) {
+  // stop any previous sound
+  system("pkill -f '[w]hile afplay' >/dev/null 2>&1; pkill afplay >/dev/null "
+         "2>&1");
+  if (file) {
+    FILE *f = fopen(file, "r");
+    if (!f) {
+      char cwd[1024];
+      getcwd(cwd, sizeof(cwd));
+      fprintf(stderr, "Sound file not found: %s (running from: %s)\n", file,
+              cwd);
+      return;
+    }
+    fclose(f);
+    // loop forever; stops by itself if afplay fails
+    std::string cmd = std::string("sh -c 'while afplay \"") + file +
+                      "\"; do :; done' >/dev/null 2>&1 &";
+    system(cmd.c_str());
+  }
+}
+#else
+#include <GL/glut.h>
 #include <mmsystem.h>
 #include <windows.h>
+#endif
 
 #define PI 3.1416
 
