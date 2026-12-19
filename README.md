@@ -12,26 +12,6 @@ An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **
 - Tent with floating "Zzz" sleeping animation
 - Sound effects (waterfall, background music)
 
-## Controls
-
-Click the window first so it has keyboard focus.
-
-| Key | Day mode | Night mode |
-|---|---|---|
-| `1` | Switch to Day | Switch to Day |
-| `2` | Switch to Night | Switch to Night |
-| `s` / `r` | Stop / resume sun | - |
-| `b` / `n` | Stop / start ship | - |
-| `k` / `l` | Stop / start kite | - |
-| `f` / `n` | - | Lights off / on |
-| `a` / `d` | - | Rocket forward / backward |
-| `t` / `p` | Start / stop turbine | Start / stop turbine |
-| `8` | Waterfall sound | Waterfall sound |
-| `9` | Background music | Background music |
-| `0` | Stop sound | Stop sound |
-| `Esc` | Exit | Exit |
-
-Switching scene with `1` or `2` also stops any playing sound.
 
 ## Project Architecture
 
