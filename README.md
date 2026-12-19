@@ -144,5 +144,5 @@ C++ · OpenGL (fixed-function, immediate mode) · GLUT
 
 - Sarita Islam Usmita
 - Iqbal Chowdhury Mahin
-- Pranjoy
+- MD. Tanzimur Rahman Pranjoy
 - MD. Rayeen Rahman Jumma
