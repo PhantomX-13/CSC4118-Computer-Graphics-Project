@@ -18,7 +18,6 @@ An interactive 2D scene built with **C++**, **OpenGL** and **GLUT**. It has a **
 - Tent with floating "Zzz" sleeping animation
 - Sound effects (waterfall, background music)
 
-<<<<<<< HEAD
 ## Project Structure
 
 ```
@@ -31,8 +30,6 @@ Computer Graphics Project/
 ├── .gitignore
 └── README.md
 ```
-=======
->>>>>>> 15d1220cf245157c21d645096fa3f3c851fbf761
 
 ## Project Architecture
 
